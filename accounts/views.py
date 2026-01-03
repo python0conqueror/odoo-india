@@ -31,10 +31,10 @@ def logout_view(request):
 
 @login_required
 def dashboard_view(request):
-    if request.user.role == 'ADMIN':
-        return render(request, 'dashboard/admin_dashboard.html')
-    else:
-        return render(request, 'dashboard/employee_dashboard.html')
+    return render(request, 'dashboard/dashboard.html')
+    # if request.user.role == 'ADMIN':
+    # else:
+    #     return render(request, 'dashboard/employee_dashboard.html')
 
 @login_required
 def password_change_view(request):

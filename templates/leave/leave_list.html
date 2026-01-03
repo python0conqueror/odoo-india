@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Leave Requests</h2>
+    {% if user.role == 'EMPLOYEE' %}
+    <a href="{% url 'leave_apply' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Apply Leave</a>
+    {% endif %}
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        {% if user.role == 'ADMIN' %}<th>Employee</th>{% endif %}
+                        <th>Applied On</th>
+                        <th>Type</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        {% if user.role == 'ADMIN' %}<th>Actions</th>{% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for leave in leaves %}
+                    <tr>
+                        {% if user.role == 'ADMIN' %}<td>{{ leave.employee }}</td>{% endif %}
+                        <td>{{ leave.applied_on|date:"M d, Y" }}</td>
+                        <td>{{ leave.get_leave_type_display }}</td>
+                        <td>{{ leave.start_date }}</td>
+                        <td>{{ leave.end_date }}</td>
+                        <td>{{ leave.reason|truncatechars:30 }}</td>
+                        <td>
+                            <span
+                                class="badge bg-{% if leave.status == 'APPROVED' %}success{% elif leave.status == 'REJECTED' %}danger{% else %}warning{% endif %}">
+                                {{ leave.get_status_display }}
+                            </span>
+                        </td>
+                        {% if user.role == 'ADMIN' and leave.status == 'PENDING' %}
+                        <td>
+                            <a href="{% url 'leave_action' leave.pk 'approve' %}" class="btn btn-sm btn-success"><i
+                                    class="bi bi-check-lg"></i></a>
+                            <a href="{% url 'leave_action' leave.pk 'reject' %}" class="btn btn-sm btn-danger"><i
+                                    class="bi bi-x-lg"></i></a>
+                        </td>
+                        {% elif user.role == 'ADMIN' %}
+                        <td>-</td>
+                        {% endif %}
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center">No leave requests found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

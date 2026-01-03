@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Employees</h5>
+                <p class="card-text display-4">Manage</p>
+                <a href="{% url 'employee_list' %}" class="text-white stretched-link">View Details</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Attendance</h5>
+                <p class="card-text display-4">Today</p>
+                <a href="{% url 'attendance_list' %}" class="text-white stretched-link">View Report</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Leave Requests</h5>
+                <p class="card-text display-4">Pending</p>
+                <a href="{% url 'leave_list' %}" class="text-white stretched-link">Approve</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Payroll</h5>
+                <p class="card-text display-4">Process</p>
+                <a href="{% url 'payroll_list' %}" class="text-white stretched-link">Manage</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                Recent Activities
+            </div>
+            <div class="card-body">
+                <p>System initialized successfully.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

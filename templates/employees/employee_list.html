@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Employees</h2>
+    <a href="{% url 'employee_create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Add Employee</a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Designation</th>
+                        <th>Department</th>
+                        <th>Joining Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for employee in employees %}
+                    <tr>
+                        <td>{{ employee.user.username }}</td>
+                        <td>
+                            {% if employee.photo %}
+                            <img src="{{ employee.photo.url }}" class="rounded-circle me-2" width="30" height="30">
+                            {% endif %}
+                            {{ employee.first_name }} {{ employee.last_name }}
+                        </td>
+                        <td>{{ employee.designation }}</td>
+                        <td>{{ employee.department }}</td>
+                        <td>{{ employee.date_of_joining }}</td>
+                        <td>
+                            <a href="{% url 'employee_detail' employee.pk %}" class="btn btn-sm btn-info text-white"><i
+                                    class="bi bi-eye"></i></a>
+                            <a href="{% url 'employee_edit' employee.pk %}" class="btn btn-sm btn-warning text-white"><i
+                                    class="bi bi-pencil"></i></a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center">No employees found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

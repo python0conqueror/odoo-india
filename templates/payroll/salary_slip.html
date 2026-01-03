@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="card-header text-center bg-dark text-white">
+            <h3>Dayflow Systems Inc.</h3>
+            <p>Salary Slip for {{ payroll.month }} {{ payroll.year }}</p>
+        </div>
+        <div class="card-body">
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <h5>Employee Details</h5>
+                    <p><strong>Name:</strong> {{ payroll.employee.first_name }} {{ payroll.employee.last_name }}</p>
+                    <p><strong>ID:</strong> {{ payroll.employee.user.username }}</p>
+                    <p><strong>Designation:</strong> {{ payroll.employee.designation }}</p>
+                    <p><strong>Department:</strong> {{ payroll.employee.department }}</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <h5>Slip Details</h5>
+                    <p><strong>Generated On:</strong> {{ payroll.generated_on }}</p>
+                </div>
+            </div>
+
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Earnings</th>
+                        <th class="text-end">Amount</th>
+                        <th>Deductions</th>
+                        <th class="text-end">Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Basic Salary</td>
+                        <td class="text-end">${{ payroll.basic_salary }}</td>
+                        <td>Tax & Others</td>
+                        <td class="text-end">${{ payroll.deductions }}</td>
+                    </tr>
+                    <tr>
+                        <td>Allowances</td>
+                        <td class="text-end">${{ payroll.allowances }}</td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr class="fw-bold">
+                        <td>Total Earnings</td>
+                        <td class="text-end">${{ payroll.basic_salary|add:payroll.allowances }}</td>
+                        <td>Total Deductions</td>
+                        <td class="text-end">${{ payroll.deductions }}</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="row mt-4">
+                <div class="col-md-12 text-end">
+                    <h4>Net Salary: ${{ payroll.net_salary }}</h4>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-center text-muted">
+            This is a computer-generated document and does not require a signature.
+        </div>
+    </div>
+    <div class="text-center mt-3">
+        <button onclick="window.print()" class="btn btn-secondary"><i class="bi bi-printer"></i> Print</button>
+    </div>
+</div>
+{% endblock %}

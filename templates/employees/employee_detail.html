@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                {% if employee.photo %}
+                <img src="{{ employee.photo.url }}" class="img-fluid rounded-circle mb-3"
+                    style="width: 150px; height: 150px; object-fit: cover;">
+                {% else %}
+                <div class="bg-secondary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center text-white"
+                    style="width: 150px; height: 150px;">
+                    No Photo
+                </div>
+                {% endif %}
+                <h3>{{ employee.first_name }} {{ employee.last_name }}</h3>
+                <p class="text-muted">{{ employee.designation }}</p>
+                <span class="badge bg-primary">{{ employee.department }}</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                Profile Details
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-4 fw-bold">Login ID:</div>
+                    <div class="col-md-8">{{ employee.user.username }}</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-4 fw-bold">Email:</div>
+                    <div class="col-md-8">{{ employee.user.email }}</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-4 fw-bold">Phone:</div>
+                    <div class="col-md-8">{{ employee.phone_number }}</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-4 fw-bold">Address:</div>
+                    <div class="col-md-8">{{ employee.address }}</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-4 fw-bold">Date of Joining:</div>
+                    <div class="col-md-8">{{ employee.date_of_joining }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
